@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Réserver une voiture</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="icon" type="image/png" href="img/logo.png">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+    :root {
+  --main-color: #0c1f4a;
+  --accent-color: #f5a623;
+  --text-light: #ffffff;
+  --bg-light: #f7f9fc;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--bg-light);
+  color: #333;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* الشريط العلوي */
+.navbar {
+  background-color: var(--main-color);
+  padding: 1rem 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.container {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.container2 {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* مسافة بين الصورة والنص */
+}
+
+.logo-img {
+  width: 40px;
+  height: auto;
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: hsl(33, 100%, 60%); /* غيّر حسب الخلفية */
+}
+
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links li a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: bold;
+  position: relative;
+  transition: 0.3s ease;
+}
+
+.nav-links li a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: var(--accent-color);
+  transition: 0.3s;
+}
+
+.nav-links li a:hover {
+  color: var(--accent-color);
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+    /* === RÉSERVATION === */
+    .reserver-section {
+      padding: 50px 20px;
+      max-width: 700px;
+      margin: 40px auto;
+      background-color: white;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+    }
+
+    .reserver-section h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #222;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    form input, form select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    form button {
+      width: 100%;
+      padding: 12px;
+      background-color: #f39c12;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    form button:hover {
+      background-color: #e67e22;
+    }
+
+
+    /* الجزء الخاص بالهاتف */
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 250px;
+     background-color: #020e2b;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: right 0.3s ease-in-out;
+    z-index: 1000;
+  }
+
+  .nav-menu.active {
+    right: 0;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
+.footer {
+  background-color: #00081c;
+  color: #eee;
+  padding: 2rem 1rem;
+  font-family: 'Arial', sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.footer-logo h3 {
+  margin: 0;
+  color: #f5a623; /* لون مميز */
+}
+
+.footer-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-nav a {
+  color: #eee;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer-nav a:hover {
+  color: #f5a623;
+}
+
+.footer-contact p {
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+}
+
+.footer-bottom {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #888;
+  border-top: 1px solid #444;
+  padding-top: 1rem;
+}
+
+/* تجاوب */
+
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-nav ul {
+    justify-content: center;
+  }
+}
+
+  </style>
+</head>
+<body>
+
+ <!-- شريط التنقل -->
+<header class="navbar">
+  <div class="container">
+    <div class="container2">
+      <img src="img/logo.png" class="logo-img" alt="Logo" width="40px">
+      <h1 class="logo-text">Rwina Location Cars</h1>
+    </div>  
+    
+    <!-- زر الهامبرغر -->
+    <div class="hamburger" id="hamburger">
+      ☰
+    </div>
+
+    <nav id="nav-menu" class="nav-menu">
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#cars">Nos voitures</a></li>
+        <li><a href="index.html#why-us">Pourquoi nous ?</a></li>
+        <li><a href="index.html#testimonials">Avis Clients</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#offres">Offres</a></li>
+        <li><a href="reserver.html">Réserver</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+  <!-- ✅ FORMULAIRE DE RÉSERVATION -->
+<section class="reserver-section">
+  <h2>Réservez votre voiture maintenant</h2>
+  <form>
+    <label for="name">Nom complet</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">Adresse Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="phone">Téléphone</label>
+    <input type="tel" id="phone" name="phone" required>
+
+    <label for="car">Voiture souhaitée</label>
+    <select id="car" name="car" required>
+      <option value="">-- Sélectionner --</option>
+      <option value="Audi A4" data-price="250">Audi A4</option>
+      <option value="Mercedes C300" data-price="320">Mercedes C300</option>
+      <option value="Peugeot-208" data-price="180">Peugeot-208</option>
+      <option value="Hyundai i10" data-price="170">Hyundai i10</option>
+    </select>
+
+    <label for="start-date">Date de début</label>
+    <input type="date" id="start-date" name="start-date" required>
+
+    <label for="end-date">Date de fin</label>
+    <input type="date" id="end-date" name="end-date" required>
+
+    <label for="total-price">Prix total (MAD)</label>
+    <input type="text" id="total-price" name="total-price" readonly>
+
+    <button type="submit">Réserver maintenant</button>
+  </form>
+</section>
+
+
+
+<footer class="footer">
+  <div class="container footer-container">
+    <div class="footer-logo">
+      <img src="img/logo.png" alt="Rwina Location Cars" width="40" />
+      <h3>Rwina Location Cars</h3>
+    </div>
+
+    <nav class="footer-nav">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#cars">Nos voitures</a></li>
+        <li><a href="index.html#offers">Offres</a></li>
+        <li><a href="reserver.html">Réserver</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+<div class="footer-contact">
+  <p><i class="fas fa-phone"></i> Téléphone: +212 600 123 456</p>
+  <p><i class="fas fa-envelope"></i> Email: contact@rwinalocation.ma</p>
+  <p><i class="fas fa-map-marker-alt"></i> Casablanca, Maroc</p>
+</div>
+
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Rwina Location Cars. Tous droits réservés.</p>
+  </div>
+</footer>
+
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+<script>
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+
+    hamburger.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+    });
+      // إعداد Firebase
+  const firebaseConfig = {
+    apiKey: "AIzaSyBOyFuW7dqRqFYCeNGQksP1CpO1p2VInHQ",
+    authDomain: "location-maroc.firebaseapp.com",
+    projectId: "location-maroc",
+    storageBucket: "location-maroc.firebasestorage.app",
+    messagingSenderId: "126364500246",
+    appId: "1:126364500246:web:725284d878c1f5f21a9037",
+    measurementId: "G-ES69Z1GC57"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+
+  // اختيار الفورم
+  const form = document.querySelector('form');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault(); // يمنع التحديث التلقائي للصفحة
+
+    // قراءة القيم من الحقول
+    const name = form['name'].value.trim();
+    const email = form['email'].value.trim();
+    const phone = form['phone'].value.trim();
+    const car = form['car'].value;
+    const startDate = form['start-date'].value;
+    const endDate = form['end-date'].value;
+
+    // التحقق المبدئي (اختياري)
+    if (!name || !email || !phone || !car || !startDate || !endDate) {
+      alert('Merci de remplir tous les champs');
+      return;
+    }
+
+    // إنشاء مفتاح جديد في قاعدة البيانات تحت 'reserver'
+    const newReservationRef = db.ref('reserver').push();
+
+    // حفظ البيانات
+    newReservationRef.set({
+      name,
+      email,
+      phone,
+      carModel: car,
+      startDate,
+      endDate
+    })
+    .then(() => {
+      alert('Réservation enregistrée avec succès !');
+      form.reset(); // إعادة تعيين الحقول
+    })
+    .catch((error) => {
+      alert('Erreur lors de la réservation : ' + error.message);
+    });
+  });
+
+
+const carSelect = document.getElementById('car');
+const startDateInput = document.getElementById('start-date');
+const endDateInput = document.getElementById('end-date');
+const totalPriceInput = document.getElementById('total-price');
+
+function calculatePrice() {
+  const carOption = carSelect.options[carSelect.selectedIndex];
+  const pricePerDay = parseFloat(carOption.getAttribute('data-price')) || 0;
+
+  const startDate = new Date(startDateInput.value);
+  const endDate = new Date(endDateInput.value);
+
+  // حساب الفرق بالأيام + 1 (لتشمل يوم البداية)
+  const timeDiff = endDate - startDate;
+  const days = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1;
+
+  if (pricePerDay > 0 && startDateInput.value && endDateInput.value && days > 0) {
+    const totalPrice = pricePerDay * days;
+    totalPriceInput.value = totalPrice.toFixed(2);
+  } else {
+    totalPriceInput.value = "";
+  }
+}
+
+// ربط الدالة بتغيير السيارة أو التواريخ
+carSelect.addEventListener('change', calculatePrice);
+startDateInput.addEventListener('change', calculatePrice);
+endDateInput.addEventListener('change', calculatePrice);
+
+</script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Connexion Admin - Rwina Location Cars</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+
+  <style>
+    :root {
+      --main-color: #002c5f;
+      --accent-color: #ffaa00;
+      --bg-light: #f7f9fc;
+      --text-light: #fff;
+      --shadow: rgba(0, 44, 95, 0.15);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-light);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: var(--main-color);
+    }
+
+    .login-container {
+      background: white;
+      padding: 2rem 3rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px var(--shadow);
+      width: 320px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.2rem;
+      border-radius: 8px;
+      border: 2px solid #ccc;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--accent-color);
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.75rem 0;
+      background-color: var(--accent-color);
+      color: var(--text-light);
+      border: none;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #e69700;
+    }
+
+    .error-msg {
+      color: #d50000;
+      margin-top: 1rem;
+      font-weight: 600;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>Connexion Admin</h2>
+    <form id="adminLoginForm">
+      <input type="text" id="username" placeholder="Nom d'utilisateur" required />
+      <input type="password" id="password" placeholder="Mot de passe" required />
+      <button type="submit">Se connecter</button>
+      <div class="error-msg" id="errorMsg">Nom d'utilisateur ou mot de passe incorrect.</div>
+    </form>
+  </div>
+
+  <script>
+    const adminUsername = "admin";
+const adminPassword = "123456";
+
+const form = document.getElementById('adminLoginForm');
+const errorMsg = document.getElementById('errorMsg');
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+
+  const usernameInput = document.getElementById('username').value.trim();
+  const passwordInput = document.getElementById('password').value.trim();
+
+  if (usernameInput === adminUsername && passwordInput === adminPassword) {
+    // تسجيل الدخول ناجح
+    sessionStorage.setItem('isAdminLoggedIn', 'true');  // حفظ حالة الدخول
+    window.location.href = 'admin_reservations.html';
+  } else {
+    // خطأ في الاسم أو كلمة المرور
+    errorMsg.style.display = 'block';
+  }
+});
+
+  </script>
+
+</body>
+</html>

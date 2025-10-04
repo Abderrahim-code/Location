@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Détails Mercedes G-Class 2024 - Location Cars</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+:root {
+  --main-color: #0c1f4a;
+  --accent-color: #f5a623;
+  --text-light: #ffffff;
+  --bg-light: #f7f9fc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--bg-light);
+  color: #333;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* الشريط العلوي */
+.navbar {
+  background-color: var(--main-color);
+  padding: 1rem 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.container3 {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.container2 {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* مسافة بين الصورة والنص */
+}
+
+.logo-img {
+  width: 40px;
+  height: auto;
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: hsl(33, 100%, 60%); /* غيّر حسب الخلفية */
+}
+
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links li a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: bold;
+  position: relative;
+  transition: 0.3s ease;
+}
+
+.nav-links li a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: var(--accent-color);
+  transition: 0.3s;
+}
+
+.nav-links li a:hover {
+  color: var(--accent-color);
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+.footer {
+  background-color: #00081c;
+  color: #eee;
+  padding: 2rem 1rem;
+  font-family: 'Arial', sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.footer-logo h3 {
+  margin: 0;
+  color: #f5a623; /* لون مميز */
+}
+
+.footer-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-nav a {
+  color: #eee;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer-nav a:hover {
+  color: #f5a623;
+}
+
+.footer-contact p {
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+}
+
+.footer-bottom {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #888;
+  border-top: 1px solid #444;
+  padding-top: 1rem;
+}
+
+/* تجاوب */
+
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-nav ul {
+    justify-content: center;
+  }
+}
+
+    /* الجزء الخاص بالهاتف */
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 250px;
+    background-color: #111;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: right 0.3s ease-in-out;
+    z-index: 1000;
+  }
+
+  .nav-menu.active {
+    right: 0;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
+    
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 3rem auto 5rem;
+      padding: 0 1.2rem;
+    }
+
+    .h1, .h2, .h3 {
+      font-weight: 700;
+    }
+
+    .h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      color: var(--main-color);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      user-select: none;
+    }
+
+    .breadcrumb {
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      color: #555;
+      user-select: none;
+    }
+
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      user-select: none;
+      padding: 0 200px ;
+    }
+
+    .main-image {
+      width: 100%;
+      height: 450px;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 15px 30px rgba(0, 44, 95, 0.2);
+      cursor: zoom-in;
+      transition: transform 0.4s ease;
+    }
+
+    .main-image:hover {
+      transform: scale(1.05);
+    }
+
+    .thumbs {
+      display: flex;
+      gap: 15px;
+      scrollbar-color: var(--accent-color) transparent;
+      margin-right: 500px;
+    }
+
+    .thumbs::-webkit-scrollbar {
+      height: 10px;
+    }
+
+    .thumbs::-webkit-scrollbar-thumb {
+      background-color: var(--accent-color);
+      border-radius: 12px;
+    }
+
+    .thumb {
+      flex: 0 0 auto;
+      width: 100px;
+      height: 60px;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 6px 15px rgba(0, 44, 95, 0.15);
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+      border: 3px solid transparent;
+    }
+
+    .thumb:hover, .thumb.active {
+      opacity: 1;
+      transform: scale(1.15);
+      border-color: var(--accent-color);
+      box-shadow: 0 10px 30px var(--accent-color);
+    }
+
+    .details {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 4rem;
+    }
+
+    .details-left {
+      flex: 1 1 380px;
+      background: white;
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+      box-shadow: 0 10px 30px var(--shadow);
+      user-select: none;
+    }
+
+    .details-left h2 {
+      margin-bottom: 1.2rem;
+      font-size: 2.2rem;
+      color: var(--main-color);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .details-left p {
+      font-size: 1rem;
+      color: #444;
+      margin-bottom: 1.4rem;
+      line-height: 1.5;
+    }
+
+    .specs-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(140px,1fr));
+      gap: 1rem 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .specs-list li {
+      background: #f0f6fc;
+      color: var(--main-color);
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(255,170,0,0.15);
+    }
+
+    .options {
+      background: #f9fafc;
+      border-radius: 14px;
+      padding: 1.6rem 1.8rem;
+      box-shadow: 0 6px 18px rgba(0,44,95,0.08);
+    }
+
+    .options h3 {
+      margin-bottom: 1rem;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--main-color);
+      text-transform: uppercase;
+    }
+
+    .colors {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 2rem;
+    }
+
+    .color-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      transition: border-color 0.3s ease;
+      box-shadow: 0 0 6px rgba(0,0,0,0.12);
+    }
+
+    .color-btn[data-color="red"] { background-color: #d50000; }
+    .color-btn[data-color="blue"] { background-color: #0033a0; }
+    .color-btn[data-color="white"] { background-color: #f0f0f0; border: 2.5px solid #ccc; }
+    .color-btn[data-color="black"] { background-color: #222222; }
+
+    .color-btn.selected {
+      border-color: var(--accent-color);
+      box-shadow: 0 0 12px var(--accent-color);
+      transform: scale(1.1);
+    }
+
+    .rental-duration {
+      display: flex;
+      gap: 1.6rem;
+      justify-content: center;
+      margin-bottom: 2.2rem;
+      flex-wrap: wrap;
+    }
+
+    .duration-btn {
+      padding: 0.7rem 1.8rem;
+      border-radius: 25px;
+      border: 2.5px solid var(--main-color);
+      background: white;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .duration-btn.selected {
+      background-color: var(--accent-color);
+      color: white;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 12px var(--accent-color);
+      transform: scale(1.05);
+    }
+
+    .price-display {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--accent-color);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .btn-reserve {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+      padding: 1rem 0;
+      background-color: var(--accent-color);
+      color: white;
+      font-weight: 700;
+      font-size: 1.25rem;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255,170,0,0.5);
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-reserve:hover {
+      background-color: #e69700;
+    }
+
+    .extra-info {
+      max-width: 900px;
+      margin: 0 auto 5rem;
+      padding: 2rem 1rem;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 12px 32px var(--shadow);
+    }
+
+    .extra-info h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      font-weight: 700;
+      color: var(--main-color);
+      text-transform: uppercase;
+    }
+
+    .extra-info p {
+      font-size: 1.1rem;
+      color: #444;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .details {
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .main-image {
+        height: 320px;
+      }
+
+      .thumbs {
+        justify-content: center;
+      }
+    }
+  
+    /* الأسهم */
+    .arrow {
+      position: absolute;
+      top: 80%;
+      transform: translateY(-50%);
+      background-color: var(--accent-color);
+      color: white;
+      border: none;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 24px;
+      opacity: 0.8;
+      transition: opacity 0.3s ease;
+      user-select: none;
+    }
+    .arrow:hover {
+      opacity: 1;
+    }
+    .arrow.prev {
+      left: 130px;
+    }
+    .arrow.next {
+      right: 130px;
+    }
+     footer {
+      background: #222;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <!-- شريط التنقل -->
+<header class="navbar">
+  <div class="container3">
+    <div class="container2">
+      <img src="img/logo.png" class="logo-img" alt="Logo" width="40px">
+      <h1 class="logo-text">Rwina Location Cars</h1>
+    </div>
+        <!-- زر الهامبرغر -->
+    <div class="hamburger" id="hamburger">
+      ☰
+    </div>
+    <nav  id="nav-menu" class="nav-menu">
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#cars">Nos voitures</a></li>
+        <li><a href="index.html#why-us">Pourquoi nous ?</a></li>
+        <li><a href="index.html#testimonials">Avis Clients</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#offres">Offres</a></li>
+        <li><a href="reserver.html">Réserver</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+
+  <div class="container">
+
+    <nav class="breadcrumb">
+      <a href="index.html">Accueil</a> &raquo; <a href="index.html#cars">Flotte</a> &raquo; Mercedes G-Class 2024
+    </nav>
+
+    <h1 class="h1">Mercedes G-Class 2024</h1>
+
+  <div class="gallery">
+    <button class="arrow prev" aria-label="Image précédente">&#10094;</button>
+    <img src="img/audi-red-1.jpg" alt="Mercedes G-Class 2024 Rouge" class="main-image" id="mainImage" />
+    <button class="arrow next" aria-label="Image suivante">&#10095;</button>
+
+    <div class="thumbs" id="thumbsContainer">
+      <img src="img/audi-red-1.jpg" alt="Miniature 1" class="active" />
+      <img src="img/int1.jpg" alt="Miniature 2" />
+      <img src="img/int2.jpg" alt="Miniature 3" />
+      <img src="img/int3.png" alt="Miniature 3" />
+      <img src="img/int4.png" alt="Miniature 3" />
+    </div>
+  </div>
+
+    <div class="details">
+
+      <div class="details-left">
+
+        <h2 class="h2">Détails de la voiture</h2>
+        <p>Profitez du confort et de la performance de l’Mercedes G-Class 2024, une voiture élégante avec technologie avancée, idéale pour vos déplacements au Maroc.</p>
+
+        <ul class="specs-list" id="specsList">
+          <!-- مواصفات ستُضاف بواسطة جافاسكريبت -->
+        </ul>
+
+        <div class="options">
+
+      <div class="colors">
+        <div class="color-btn" style="background-color: #000000;" title="Rouge"></div>
+        <div class="color-btn" style="background-color: #00143e;" title="Bleu"></div>
+        <div class="color-btn" style="background-color: #f0f0f0; border: 2.5px solid #ccc;" title="Blanc"></div>
+        <div class="color-btn" style="background-color: #757575;" title="Noir"></div>
+      </div>
+
+          <h3 class="h3">Durée de location</h3>
+          <div class="rental-duration" id="durationOptions">
+            <button class="duration-btn selected" data-multiplier="1">Jour</button>
+            <button class="duration-btn" data-multiplier="6">Semaine</button>
+            <button class="duration-btn" data-multiplier="22">Mois</button>
+          </div>
+
+          <div class="price-display" id="priceDisplay">Prix: 11 000 MAD / jour</div>
+
+          <button class="btn-reserve" id="reserveBtn">Réserver maintenant</button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <section class="extra-info">
+  <h3 class="h3">Plus d'informations</h3>
+  <p><strong>Moteur:</strong> V8 4.0L Biturbo, 585 ch (AMG G 63)</p>
+  <p><strong>Transmission:</strong> Automatique 9 rapports, 4x4 intégral</p>
+  <p><strong>Consommation:</strong> ≈ 13 L / 100 km</p>
+  <p><strong>Sécurité:</strong> Airbags multiples, ABS, contrôle électronique de stabilité, assistance au freinage d’urgence, aide au maintien de voie</p>
+  <p><strong>Caractéristiques:</strong> Système de navigation MBUX, climatisation 3 zones, sièges en cuir chauffants et ventilés, toit panoramique, Audi (MBUX) ou système multimédia avancé, caméra 360°</p>
+</section>
+
+
+  </div>
+
+<footer class="footer">
+  <div class="container2 footer-container">
+    <div class="footer-logo">
+      <img src="img/logo.png" alt="Rwina Location Cars" width="40" />
+      <h3>Rwina Location Cars</h3>
+    </div>
+
+    <nav class="footer-nav">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="#cars">Nos voitures</a></li>
+        <li><a href="#offers">Offres</a></li>
+        <li><a href="reserver.html">Réserver</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+<div class="footer-contact">
+  <p><i class="fas fa-phone"></i> Téléphone: +212 600 123 456</p>
+  <p><i class="fas fa-envelope"></i> Email: contact@rwinalocation.ma</p>
+  <p><i class="fas fa-map-marker-alt"></i> Casablanca, Maroc</p>
+</div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Rwina Location Cars. Tous droits réservés.</p>
+  </div>
+</footer>
+
+
+  <script>
+    (() => {
+      // بيانات السيارة - الصور حسب اللون
+      const carData = {
+        name: 'Mercedes G-Class 2024',
+        basePrice: 11000, // MAD per day
+        colors: {
+          red: {
+            displayName: 'Rouge',
+            images: [
+              'img/g1.jpg',
+              'img/g2.webp',
+              'img/g3.jpg',
+              'img/g4.jpg',
+              'img/g5.jpg',
+              'img/g6.webp',
+              'img/g7.webp',
+            ]
+          },
+        },
+specs: [
+  '5 places',
+  'Essence / V8 Biturbo',
+  'Automatique 9 rapports, 4x4',
+  'Climatisation 3 zones',
+  'Bluetooth & USB',
+  'GPS intégré MBUX',
+  'Sièges en cuir chauffants et ventilés',
+  'Caméra 360° et assistance à la conduite'
+]
+
+      };
+
+      // عناصر DOM
+      const mainImage = document.getElementById('mainImage');
+      const thumbsContainer = document.getElementById('thumbsContainer');
+      const colorOptions = document.getElementById('colorOptions');
+      const specsList = document.getElementById('specsList');
+      const durationOptions = document.getElementById('durationOptions');
+      const priceDisplay = document.getElementById('priceDisplay');
+      const reserveBtn = document.getElementById('reserveBtn');
+
+      // الحالة
+      let selectedColor = 'red';
+      let selectedDurationMultiplier = 1; // يوم
+
+      // عرض مواصفات السيارة
+      function renderSpecs() {
+        specsList.innerHTML = '';
+        carData.specs.forEach(spec => {
+          const li = document.createElement('li');
+          li.textContent = spec;
+          specsList.appendChild(li);
+        });
+      }
+
+      // عرض أزرار اختيار اللون
+      function renderColorButtons() {
+        colorOptions.innerHTML = '';
+        Object.entries(carData.colors).forEach(([colorKey, colorInfo]) => {
+          const btn = document.createElement('button');
+          btn.className = 'color-btn';
+          btn.setAttribute('data-color', colorKey);
+          btn.setAttribute('title', colorInfo.displayName);
+          btn.style.backgroundColor = (colorKey === 'white') ? '#f0f0f0' : colorKey;
+          btn.style.border = (colorKey === 'white') ? '2.5px solid #ccc' : 'none';
+
+          if (colorKey === selectedColor) btn.classList.add('selected');
+
+          btn.addEventListener('click', () => {
+            if (selectedColor !== colorKey) {
+              selectedColor = colorKey;
+              updateGalleryImages();
+              updateSelectedColorBtn();
+              updatePriceDisplay();
+            }
+          });
+
+          colorOptions.appendChild(btn);
+        });
+      }
+
+      // تحديث معرض الصور
+      function updateGalleryImages() {
+        const images = carData.colors[selectedColor].images;
+        mainImage.src = images[0];
+        mainImage.alt = `${carData.name} ${carData.colors[selectedColor].displayName}`;
+
+        // إزالة الصور المصغرة القديمة
+        thumbsContainer.innerHTML = '';
+
+        images.forEach((src, index) => {
+          const thumb = document.createElement('img');
+          thumb.src = src;
+          thumb.className = 'thumb';
+          if(index === 0) thumb.classList.add('active');
+          thumb.alt = `${carData.name} ${carData.colors[selectedColor].displayName} ${index + 1}`;
+          thumb.addEventListener('click', () => {
+            mainImage.src = src;
+            mainImage.alt = thumb.alt;
+
+            // تحديث التحديد
+            thumbsContainer.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+            thumb.classList.add('active');
+          });
+          thumbsContainer.appendChild(thumb);
+        });
+      }
+
+      // تحديث السعر حسب المدة
+      function updatePriceDisplay() {
+        const price = carData.basePrice * selectedDurationMultiplier;
+        let durationText = 'jour';
+
+        switch(selectedDurationMultiplier) {
+          case 1: durationText = 'jour'; break;
+          case 6: durationText = 'semaine'; break;
+          case 22: durationText = 'mois'; break;
+        }
+
+        priceDisplay.textContent = `Prix: ${price.toLocaleString()} MAD / ${durationText}`;
+      }
+
+      // تعامل مع اختيار مدة الإيجار
+      function setupDurationButtons() {
+        const buttons = durationOptions.querySelectorAll('.duration-btn');
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            selectedDurationMultiplier = Number(btn.getAttribute('data-multiplier'));
+            updatePriceDisplay();
+          });
+        });
+      }
+
+      // زر الحجز
+      reserveBtn.addEventListener('click', () => {
+        alert(`Merci pour votre réservation de l'${carData.name} en couleur ${carData.colors[selectedColor].displayName} pour ${selectedDurationMultiplier === 1 ? '1 jour' : selectedDurationMultiplier === 6 ? '1 semaine' : '1 mois'}.`);
+      });
+
+      // بداية التطبيق
+      function init() {
+        renderSpecs();
+        updateGalleryImages();
+        updatePriceDisplay();
+        setupDurationButtons();
+      }
+
+      init();
+
+    })();
+
+
+
+
+
+
+    (() => {
+      const mainImage = document.getElementById('mainImage');
+      const thumbsContainer = document.getElementById('thumbsContainer');
+      const thumbs = thumbsContainer.querySelectorAll('img');
+      const prevBtn = document.querySelector('.arrow.prev');
+      const nextBtn = document.querySelector('.arrow.next');
+
+      let currentIndex = 0;
+
+      function setActiveThumb(index) {
+        thumbs.forEach((thumb, i) => {
+          thumb.classList.toggle('active', i === index);
+        });
+      }
+
+      function updateMainImage(index) {
+        const selectedThumb = thumbs[index];
+        mainImage.src = selectedThumb.src;
+        mainImage.alt = selectedThumb.alt;
+        currentIndex = index;
+        setActiveThumb(currentIndex);
+      }
+
+      // عند الضغط على الصور المصغرة
+      thumbs.forEach((thumb, index) => {
+        thumb.addEventListener('click', () => {
+          updateMainImage(index);
+        });
+      });
+
+      // زر السهم السابق
+      prevBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + thumbs.length) % thumbs.length;
+        updateMainImage(currentIndex);
+      });
+
+      // زر السهم التالي
+      nextBtn.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % thumbs.length;
+        updateMainImage(currentIndex);
+      });
+
+    })();
+        const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+
+    hamburger.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+    });
+    
+  </script>
+</body>
+</html>

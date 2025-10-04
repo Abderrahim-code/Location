@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>لوحة التحكم - الحجوزات</title>
+<link rel="icon" type="image/png" href="img/logo.png">
+
+  <style>
+   
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 90%;
+      margin: auto;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 15px;
+      text-align: center;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #3498db;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    @media (max-width: 768px) {
+      table {
+        font-size: 14px;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+      }
+    }
+    .footer {
+  background-color: #00081c;
+  color: #eee;
+  padding: 2rem 1rem;
+  font-family: 'Arial', sans-serif;
+  margin-top: 70px;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.footer-logo h3 {
+  margin: 0;
+  color: #f5a623; /* لون مميز */
+}
+
+.footer-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-nav a {
+  color: #eee;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.footer-nav a:hover {
+  color: #f5a623;
+}
+
+.footer-contact p {
+  margin: 0.3rem 0;
+  font-size: 0.9rem;
+}
+
+.footer-bottom {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #888;
+  border-top: 1px solid #444;
+  padding-top: 1rem;
+}
+
+/* تجاوب */
+
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-nav ul {
+    justify-content: center;
+  }
+}
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+:root {
+  --main-color: #0c1f4a;
+  --accent-color: #f5a623;
+  --text-light: #ffffff;
+  --bg-light: #f7f9fc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--bg-light);
+  color: #333;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* الشريط العلوي */
+.navbar {
+  background-color: var(--main-color);
+  padding: 1rem 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  margin-bottom: 100px;
+}
+/* الجزء الخاص بالهاتف */
+.hamburger {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 250px;
+    background-color: #111;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: right 0.3s ease-in-out;
+    z-index: 1000;
+  }
+
+  .nav-menu.active {
+    right: 0;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
+.container {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.container2 {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* مسافة بين الصورة والنص */
+}
+
+.logo-img {
+  width: 40px;
+  height: auto;
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: hsl(33, 100%, 60%); /* غيّر حسب الخلفية */
+}
+
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links li a {
+  color: var(--text-light);
+  text-decoration: none;
+  font-weight: bold;
+  position: relative;
+  transition: 0.3s ease;
+}
+
+.nav-links li a::after {
+  content: '';
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  bottom: -5px;
+  left: 0;
+  background-color: var(--accent-color);
+  transition: 0.3s;
+}
+
+.nav-links li a:hover {
+  color: var(--accent-color);
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+  </style>
+</head>
+<body>
+
+<!-- شريط التنقل -->
+<header class="navbar">
+  <div class="container">
+    <div class="container2">
+      <img src="img/logo.png" class="logo-img" alt="Logo" width="40px">
+      <h1 class="logo-text">Rwina Location Cars</h1>
+    </div>
+        <!-- زر الهامبرغر -->
+    <div class="hamburger" id="hamburger">
+      ☰
+    </div>
+    <nav  id="nav-menu" class="nav-menu">
+      <ul class="nav-links">
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="#cars">Nos voitures</a></li>
+        <li><a href="#why-us">Pourquoi nous ?</a></li>
+        <li><a href="#testimonials">Avis Clients</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#offres">Offres</a></li>
+        <li><a href="reserver.html">Réserver</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+  <h1>TOUS LES RESERVATION</h1>
+  <table id="reservations-table">
+<thead>
+  <tr>
+    <th>Nom</th>
+    <th>Email</th>
+    <th>Modèle de voiture</th>
+    <th>Date de début</th>
+    <th>Date de fin</th>
+  </tr>
+</thead>
+
+    <tbody>
+      <!-- الحجوزات ستظهر هنا -->
+    </tbody>
+  </table>
+
+
+
+
+<h1 style="margin-top: 80px;">MESSAGES CONTACTEZ-NOUS</h1>
+<table id="contact-table">
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Email</th>
+      <th>Message</th>
+      <th>Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- الرسائل ستظهر هنا -->
+  </tbody>
+</table>
+
+
+
+
+<footer class="footer">
+  <div class="container footer-container">
+    <div class="footer-logo">
+      <img src="img/logo.png" alt="Rwina Location Cars" width="40" />
+      <h3>Rwina Location Cars</h3>
+    </div>
+
+    <nav class="footer-nav">
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="#cars">Nos voitures</a></li>
+        <li><a href="#offers">Offres</a></li>
+        <li><a href="reserver.html">Réserver</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+<div class="footer-contact">
+  <p><i class="fas fa-phone"></i> Téléphone: +212 600 123 456</p>
+  <p><i class="fas fa-envelope"></i> Email: contact@rwinalocation.ma</p>
+  <p><i class="fas fa-map-marker-alt"></i> Casablanca, Maroc</p>
+</div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Rwina Location Cars. Tous droits réservés.</p>
+  </div>
+</footer>
+
+
+  <!-- Firebase SDK -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+  <script>
+      // حماية لمنع الدخول مباشرة للصفحة
+  if (sessionStorage.getItem('isAdminLoggedIn') !== 'true') {
+    window.location.href = 'admin-login.html';
+  }
+
+
+    const firebaseConfig = {
+    apiKey: "AIzaSyBOyFuW7dqRqFYCeNGQksP1CpO1p2VInHQ",
+    authDomain: "location-maroc.firebaseapp.com",
+    projectId: "location-maroc",
+    storageBucket: "location-maroc.firebasestorage.app",
+    messagingSenderId: "126364500246",
+    appId: "1:126364500246:web:725284d878c1f5f21a9037",
+    measurementId: "G-ES69Z1GC57"
+    };
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+const tableBody = document.querySelector("#reservations-table tbody");
+
+db.ref("reserver/").on("value", (snapshot) => {
+  tableBody.innerHTML = ""; // إفراغ الجدول
+
+  snapshot.forEach((childSnapshot) => {
+    const data = childSnapshot.val();
+
+    const row = `
+      <tr>
+        <td>${data.name}</td>
+        <td>${data.email}</td>
+        <td>${data.carModel}</td>
+        <td>${data.startDate}</td>
+        <td>${data.endDate}</td>
+      </tr>
+    `;
+
+    tableBody.innerHTML += row;
+  });
+});
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+
+    hamburger.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+    });
+    
+
+
+
+    const contactTableBody = document.querySelector("#contact-table tbody");
+
+db.ref("contacts/").on("value", (snapshot) => {
+  contactTableBody.innerHTML = ""; // تفريغ الجدول قبل تعبئته
+
+  snapshot.forEach((childSnapshot) => {
+    const data = childSnapshot.val();
+
+    const row = `
+      <tr>
+        <td>${data.name}</td>
+        <td>${data.email}</td>
+        <td>${data.message}</td>
+        <td>${data.date || ''}</td>
+      </tr>
+    `;
+
+    contactTableBody.innerHTML += row;
+  });
+});
+
+
+const contactForm = document.getElementById('contactForm');
+
+  contactForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const name = contactForm.querySelector('input[type="text"]').value.trim();
+    const email = contactForm.querySelector('input[type="email"]').value.trim();
+    const message = contactForm.querySelector('textarea').value.trim();
+
+    if (!name || !email || !message) {
+      alert("Veuillez remplir tous les champs.");
+      return;
+    }
+
+    db.ref("contacts/").push({
+      name: name,
+      email: email,
+      message: message,
+      date: new Date().toLocaleString()
+    }).then(() => {
+      alert("Message envoyé avec succès !");
+      contactForm.reset();
+    }).catch((error) => {
+      console.error("Erreur lors de l'envoi :", error);
+      alert("Une erreur est survenue. Veuillez réessayer.");
+    });
+  });
+  </script>
+
+</body>
+</html>
